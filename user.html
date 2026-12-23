@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f6fb">
+    <title>Absensi Saya | Absensi Lokasi</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body data-page="user">
+    <header class="topbar">
+        <a class="brand" href="user.html" aria-label="Absensi Lokasi, halaman pengguna">
+            <span class="brand-mark brand-mark-small" aria-hidden="true">AL</span>
+            <span>Absensi <strong>Lokasi</strong></span>
+        </a>
+        <div class="topbar-actions">
+            <span class="role-badge">Pengguna</span>
+            <button id="logoutButton" class="button button-quiet" type="button">Keluar</button>
+        </div>
+    </header>
+
+    <main class="user-layout">
+        <section class="user-intro">
+            <p class="eyebrow">ABSENSI HARI INI</p>
+            <h1>Halo, <span id="greetingUsername">Pengguna</span></h1>
+            <p class="muted">Periksa sesi aktif, ambil lokasi GPS, lalu kirim absensi Anda.</p>
+        </section>
+
+        <section class="card user-session-card" aria-labelledby="userSessionTitle">
+            <div class="card-heading">
+                <div>
+                    <p class="eyebrow">INFORMASI SESI</p>
+                    <h2 id="userSessionTitle">Sesi absensi</h2>
+                </div>
+                <span id="userSessionStatus" class="status-badge status-neutral">Memeriksa</span>
+            </div>
+            <div id="userSessionInfo" class="active-session-details" aria-live="polite">
+                <p class="muted">Informasi sesi akan dimuat di sini.</p>
+            </div>
+            <button id="refreshSessionButton" class="button button-secondary" type="button">
+                Perbarui informasi sesi
+            </button>
+        </section>
+
+        <section class="card location-card" aria-labelledby="locationTitle">
+            <div class="card-heading">
+                <div>
+                    <p class="eyebrow">LOKASI PERANGKAT</p>
+                    <h2 id="locationTitle">Ambil lokasi GPS</h2>
+                </div>
+                <span class="icon-bubble location-icon" aria-hidden="true">GPS</span>
+            </div>
+            <p class="muted">
+                Izinkan browser mengakses lokasi. Pastikan Anda membuka aplikasi melalui localhost.
+            </p>
+
+            <div class="location-readout" aria-live="polite">
+                <div>
+                    <span class="coordinate-label">Latitude</span>
+                    <strong id="latitudeValue">Belum diambil</strong>
+                </div>
+                <div>
+                    <span class="coordinate-label">Longitude</span>
+                    <strong id="longitudeValue">Belum diambil</strong>
+                </div>
+            </div>
+
+            <div class="button-row location-actions">
+                <button id="getLocationButton" class="button button-secondary" type="button">
+                    Ambil lokasi GPS
+                </button>
+                <button id="attendanceButton" class="button button-primary" type="button" disabled>
+                    Kirim absensi
+                </button>
+            </div>
+            <p id="locationMessage" class="message" role="status" aria-live="polite"></p>
+            <p id="attendanceMessage" class="message" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+</body>
+</html>

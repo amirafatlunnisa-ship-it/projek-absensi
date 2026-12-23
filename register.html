@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f6fb">
+    <title>Daftar User | Absensi Lokasi</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body data-page="register">
+    <main class="login-layout">
+        <section class="login-card" aria-labelledby="registerTitle">
+            <div class="brand-mark" aria-hidden="true">AL</div>
+            <p class="eyebrow">PENDAFTARAN USER</p>
+            <h1 id="registerTitle">Buat akun</h1>
+            <p class="muted">Semua pendaftaran dibuat sebagai user dan perlu disetujui admin sebelum dapat login.</p>
+
+            <!-- Form ini tidak menyediakan pilihan role. -->
+            <form id="registerForm" class="form-stack">
+                <label for="registerUsername">Username</label>
+                <input
+                    id="registerUsername"
+                    name="username"
+                    type="text"
+                    autocomplete="username"
+                    minlength="3"
+                    maxlength="50"
+                    pattern="[A-Za-z0-9._\-]+"
+                    required
+                >
+
+                <label for="registerPassword">Password</label>
+                <input
+                    id="registerPassword"
+                    name="password"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="6"
+                    maxlength="255"
+                    required
+                >
+
+                <label for="registerPasswordConfirm">Ulangi password</label>
+                <input
+                    id="registerPasswordConfirm"
+                    name="password_confirm"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="6"
+                    maxlength="255"
+                    required
+                >
+
+                <button class="button button-primary button-full" type="submit">Daftar</button>
+                <p id="registerMessage" class="message" role="status" aria-live="polite"></p>
+            </form>
+
+            <p class="auth-switch"><a href="index.html">Kembali ke halaman login</a></p>
+        </section>
+    </main>
+</body>
+</html>

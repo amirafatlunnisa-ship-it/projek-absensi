@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f6fb">
+    <title>Admin | Absensi Lokasi</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body data-page="admin">
+    <header class="topbar">
+        <a class="brand" href="admin.html" aria-label="Absensi Lokasi, halaman admin">
+            <span class="brand-mark brand-mark-small" aria-hidden="true">AL</span>
+            <span>Absensi <strong>Lokasi</strong></span>
+        </a>
+        <div class="topbar-actions">
+            <span class="role-badge">Administrator</span>
+            <button id="logoutButton" class="button button-quiet" type="button">Keluar</button>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <section class="page-heading">
+            <div>
+                <p class="eyebrow">PANEL ADMIN</p>
+                <h1>Kelola sesi absensi</h1>
+                <p class="muted">Buka sesi, pantau kehadiran, dan periksa koordinat yang dikirim.</p>
+            </div>
+            <div class="date-card">
+                <span class="date-label">Tanggal hari ini</span>
+                <strong id="currentDate">Memuat tanggal</strong>
+            </div>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="card session-card">
+                <div class="card-heading">
+                    <div>
+                        <p class="eyebrow">SESI BARU</p>
+                        <h2>Buka sesi absen</h2>
+                    </div>
+                    <span class="icon-bubble" aria-hidden="true">+</span>
+                </div>
+
+                <!-- Nama dan batas waktu dikirim ke endpoint buka_sesi.sh. -->
+                <form id="sessionForm" class="form-stack">
+                    <label for="nama_sesi">Nama sesi</label>
+                    <input
+                        id="nama_sesi"
+                        name="nama_sesi"
+                        type="text"
+                        maxlength="100"
+                        placeholder="Contoh: Absensi Pagi"
+                        required
+                    >
+
+                    <div class="time-fields">
+                        <div class="form-stack">
+                            <label for="jam_mulai">Jam mulai</label>
+                            <input id="jam_mulai" name="jam_mulai" type="time" required>
+                        </div>
+                        <div class="form-stack">
+                            <label for="jam_selesai">Jam selesai</label>
+                            <input id="jam_selesai" name="jam_selesai" type="time" required>
+                        </div>
+                    </div>
+
+                    <button class="button button-primary" type="submit">Buka sesi</button>
+                    <p id="sessionMessage" class="message" role="status" aria-live="polite"></p>
+                </form>
+            </article>
+
+            <article class="card active-card">
+                <div class="card-heading">
+                    <div>
+                        <p class="eyebrow">STATUS SAAT INI</p>
+                        <h2>Sesi aktif</h2>
+                    </div>
+                    <span id="sessionStatusBadge" class="status-badge status-neutral">Memeriksa</span>
+                </div>
+
+                <div id="activeSession" class="active-session-details" aria-live="polite">
+                    <p class="muted">Informasi sesi aktif akan ditampilkan di sini.</p>
+                </div>
+
+                <div class="button-row">
+                    <button id="closeSessionButton" class="button button-danger" type="button" disabled>
+                        Tutup sesi
+                    </button>
+                    <button id="refreshAttendanceButton" class="button button-secondary" type="button">
+                        Refresh daftar absen
+                    </button>
+                </div>
+                <p id="activeSessionMessage" class="message" role="status" aria-live="polite"></p>
+            </article>
+        </section>
+
+        <section class="card approval-card" aria-labelledby="pendingUsersTitle">
+            <div class="card-heading">
+                <div>
+                    <p class="eyebrow">PERSETUJUAN AKUN</p>
+                    <h2 id="pendingUsersTitle">Pendaftaran menunggu aktivasi</h2>
+                    <p class="muted">Tinjau username lalu aktifkan akun user yang disetujui.</p>
+                </div>
+                <button id="refreshPendingUsersButton" class="button button-secondary" type="button">
+                    Muat ulang
+                </button>
+            </div>
+            <div class="approval-confirmation">
+                <div class="approval-confirmation-copy">
+                    <strong>Konfirmasi admin</strong>
+                    <span>Masukkan password saat mengaktifkan akun. Password tidak disimpan.</span>
+                </div>
+                <div class="approval-confirmation-field form-stack">
+                    <label for="approvalAdminPassword">Password admin</label>
+                    <input
+                        id="approvalAdminPassword"
+                        type="password"
+                        autocomplete="current-password"
+                        maxlength="255"
+                    >
+                </div>
+            </div>
+            <div id="pendingUsersList" class="pending-users-list" aria-live="polite">
+                <p class="muted">Daftar pendaftar akan ditampilkan di sini.</p>
+            </div>
+            <p id="pendingUsersMessage" class="message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="card attendance-card" aria-labelledby="attendanceTitle">
+            <div class="card-heading attendance-heading">
+                <div>
+                    <p class="eyebrow">MONITOR KEHADIRAN</p>
+                    <h2 id="attendanceTitle">Daftar user yang sudah absen</h2>
+                    <p class="muted">Koordinat ditampilkan lengkap agar mudah diperiksa.</p>
+                </div>
+                <span class="table-count" id="attendanceCount">0 user</span>
+            </div>
+
+            <div class="table-scroll">
+                <table class="attendance-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Username</th>
+                            <th scope="col">Waktu Absen</th>
+                            <th scope="col">Latitude</th>
+                            <th scope="col">Longitude</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceBody">
+                        <tr>
+                            <td class="table-empty" colspan="4">Belum ada data absensi untuk ditampilkan.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
